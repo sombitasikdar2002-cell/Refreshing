@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Management System | Command Centre</title>
+<style>
+:root{--navy:#101a3a;--navy2:#172650;--purple:#7657e8;--bg:#f4f6fb;--ink:#1b2440;--muted:#77809a;--line:#e8ebf3;--white:#fff;--green:#159b72;--red:#df5365;--amber:#d9972b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}.app{min-height:100vh;display:flex}.sidebar{width:248px;background:linear-gradient(180deg,var(--navy),#17234b);color:#fff;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5;transition:.25s}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 25px;font-weight:750;font-size:17px}.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#a18aff,#6746d9);display:grid;place-items:center;font-size:19px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#8490b4;margin:18px 10px 8px}.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:3px 0;border-radius:9px;color:#c4cbe0;text-decoration:none;font-size:13px;cursor:pointer}.nav:hover,.nav.active{background:#ffffff17;color:#fff}.nav.active{box-shadow:inset 3px 0 #a18aff}.nav .ico{width:18px;text-align:center;font-size:15px}
+.main{margin-left:248px;width:calc(100% - 248px);min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4}.top-left{display:flex;align-items:center;gap:15px}.hamb{display:none;border:0;background:none;font-size:22px;cursor:pointer}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:17px}.search{border:1px solid var(--line);background:#fafbfe;border-radius:9px;padding:9px 12px;width:220px;font-size:12px;outline:none}.icon-btn{border:0;background:#f4f5fa;border-radius:10px;width:36px;height:36px;cursor:pointer}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#e8e2ff;color:#6346c7;font-weight:700;font-size:12px}
+.content{padding:28px 30px 45px;max-width:1600px;margin:auto}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}.heading h1{font-size:24px;margin:0 0 6px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px}.head-controls{display:flex;gap:9px}.select,.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 13px;color:var(--ink);font-size:12px}.btn{cursor:pointer;font-weight:650}.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}.btn:hover{filter:brightness(.97)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 3px 12px #26345a05}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:34px;height:34px;border-radius:10px;background:#f0edff;color:var(--purple);display:grid;place-items:center;font-size:16px}.metric-value{font-size:25px;font-weight:750;margin:14px 0 7px;letter-spacing:-.5px}.metric-foot{font-size:11px;color:var(--muted)}.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:17px}.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.card-title h2{font-size:14px;margin:0}.card-title span{font-size:11px;color:var(--muted)}.chart-wrap{height:220px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-grid{stroke:#edf0f6;stroke-width:1}.chart-label{font-size:10px;fill:#9299ad}.chart-line{fill:none;stroke:var(--purple);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:url(#fade)}.legend{display:flex;gap:17px;font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--purple);margin-right:6px}.dot.orange{background:#e8aa50}
+.progress-list{display:grid;gap:17px}.progress-row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px}.progress-row strong{font-size:12px}.bar{grid-column:1/-1;height:7px;background:#f0f1f6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px;background:var(--purple)}.bar.green i{background:#31b58b}.bar.orange i{background:#e7aa4f}.bar.red i{background:#e56c7b}
+.lower{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:10px;color:#8a92a8;font-weight:650;padding:10px 8px;border-bottom:1px solid var(--line)}td{font-size:11px;padding:13px 8px;border-bottom:1px solid #f0f1f5}tr:last-child td{border-bottom:0}.status{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}.paid{background:#e8f7f1;color:#16855f}.pending{background:#fff5e5;color:#b8791b}.processing{background:#efedff;color:#7255d5}.activity{display:grid;gap:15px}.activity-item{display:flex;gap:11px;align-items:flex-start}.activity-ico{width:29px;height:29px;flex:none;border-radius:9px;background:#f0edff;display:grid;place-items:center;font-size:12px}.activity-text{font-size:11px;line-height:1.5}.activity-text small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.quick .btn{font-size:11px;padding:9px 12px}.page-panel{display:none}.page-panel.show{display:block}.empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:40px;text-align:center;color:var(--muted)}.empty h2{color:var(--ink);font-size:18px}.toast{position:fixed;right:25px;bottom:25px;background:#17234b;color:white;padding:13px 18px;border-radius:10px;box-shadow:0 8px 30px #101a3a30;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:10}.toast.show{opacity:1;transform:translateY(0)}.modal-back{display:none;position:fixed;inset:0;background:#101a3a66;z-index:20;align-items:center;justify-content:center;padding:18px}.modal-back.open{display:flex}.modal{background:white;border-radius:14px;padding:23px;width:min(420px,100%);box-shadow:0 20px 70px #101a3a33}.modal h2{font-size:18px;margin:0 0 17px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{padding:11px;border:1px solid var(--line);border-radius:8px;outline:none}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,1fr)}.grid,.lower{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.hamb{display:block}.topbar{padding:0 15px}.search{width:145px}.content{padding:22px 15px}.heading{flex-direction:column}.head-controls{width:100%}.head-controls>*{flex:1}.metrics{gap:9px}.card{padding:14px}.metric-value{font-size:21px}.top-actions{gap:8px}}
+@media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric-value{font-size:18px}.search{width:115px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><span>Business<span style="color:#ad9aff">OS</span></span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav active" data-page="Command Centre"><span class="ico">▦</span>Command Centre</a>
+  <a class="nav" data-page="Sales & Orders"><span class="ico">↗</span>Sales & Orders</a>
+  <a class="nav" data-page="Purchases"><span class="ico">⇩</span>Purchases</a>
+  <a class="nav" data-page="Inventory & Products"><span class="ico">▣</span>Inventory & Products</a>
+  <a class="nav" data-page="Finance & Expenses"><span class="ico">₹</span>Finance & Expenses</a>
+  <a class="nav" data-page="Customers (CRM)"><span class="ico">♙</span>Customers (CRM)</a>
+  <a class="nav" data-page="Suppliers"><span class="ico">♧</span>Suppliers</a>
+  <a class="nav" data-page="Employees & HR"><span class="ico">♙</span>Employees & HR</a>
+  <a class="nav" data-page="Business Operations"><span class="ico">✓</span>Business Operations</a>
+  <div class="nav-label">INTELLIGENCE</div>
+  <a class="nav" data-page="Reports & Analytics"><span class="ico">▤</span>Reports & Analytics</a>
+  <a class="nav" data-page="Notifications"><span class="ico">♢</span>Notifications</a>
+  <a class="nav" data-page="Automation Centre"><span class="ico">⟳</span>Automation Centre</a>
+  <a class="nav" data-page="AI Business Assistant"><span class="ico">✧</span>AI Business Assistant</a>
+  <div class="nav-label">ADMINISTRATION</div>
+  <a class="nav" data-page="Integrations"><span class="ico">⌘</span>Integrations</a>
+  <a class="nav" data-page="Security Centre"><span class="ico">♙</span>Security Centre</a>
+  <a class="nav" data-page="Settings"><span class="ico">⚙</span>Settings</a>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="top-left"><button class="hamb" id="hamb">☰</button><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Command Centre</b></div></div>
+  <div class="top-actions"><input class="search" id="search" placeholder="⌕  Search anything..."><button class="icon-btn" title="Notifications" onclick="toast('You are all caught up.')">♧</button><div class="avatar" title="Owner account">OS</div></div>
+</header>
+<div class="content">
+<section id="dashboard" class="page-panel show">
+  <div class="heading"><div><h1>Good morning, Owner 👋</h1><div class="sub">Here’s what’s happening across your business today.</div></div><div class="head-controls"><select class="select" aria-label="Business"><option>All businesses</option><option>Main business</option><option>Branch 01</option></select><select class="select" aria-label="Period"><option>Last 30 days</option><option>Today</option><option>This week</option><option>This year</option></select></div></div>
+  <div class="metrics">
+    <div class="card"><div class="metric-top">Total Revenue <span class="metric-icon">₹</span></div><div class="metric-value">₹8,42,500</div><div class="metric-foot"><span class="up">↗ 12.8%</span> vs previous period</div></div>
+    <div class="card"><div class="metric-top">Total Expenses <span class="metric-icon">↘</span></div><div class="metric-value">₹3,18,200</div><div class="metric-foot"><span class="down">↗ 4.2%</span> vs previous period</div></div>
+    <div class="card"><div class="metric-top">Net Profit <span class="metric-icon">◈</span></div><div class="metric-value">₹5,24,300</div><div class="metric-foot"><span class="up">↗ 16.4%</span> vs previous period</div></div>
+    <div class="card"><div class="metric-top">Pending Payments <span class="metric-icon">◷</span></div><div class="metric-value">₹76,850</div><div class="metric-foot">Across <b>18</b> invoices</div></div>
+    <div class="card"><div class="metric-top">Total Orders <span class="metric-icon">▤</span></div><div class="metric-value">1,284</div><div class="metric-foot"><span class="up">↗ 8.1%</span> this period</div></div>
+    <div class="card"><div class="metric-top">Active Customers <span class="metric-icon">♙</span></div><div class="metric-value">946</div><div class="metric-foot"><span class="up">+32</span> new customers</div></div>
+    <div class="card"><div class="metric-top">Total Products <span class="metric-icon">▣</span></div><div class="metric-value">528</div><div class="metric-foot"><span class="down">12 low-stock</span> items</div></div>
+    <div class="card"><div class="metric-top">Team Attendance <span class="metric-icon">✓</span></div><div class="metric-value">94.6%</div><div class="metric-foot">35 of 37 employees present</div></div>
+  </div>
+  <div class="quick"><button class="btn primary" onclick="openModal('New Sale')">＋ Add sale</button><button class="btn" onclick="openModal('Create Invoice')">Create invoice</button><button class="btn" onclick="openModal('Add Product')">Add product</button><button class="btn" onclick="openModal('Record Expense')">Record expense</button><button class="btn" onclick="openModal('Add Customer')">Add customer</button></div>
+  <div class="grid">
+    <div class="card"><div class="card-title"><h2>Revenue overview</h2><span>Monthly performance · ₹</span></div>
+      <div class="chart-wrap"><svg viewBox="0 0 650 220" preserveAspectRatio="none" role="img" aria-label="Illustrative revenue trend chart"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7657e8" stop-opacity=".22"/><stop offset="1" stop-color="#7657e8" stop-opacity="0"/></linearGradient></defs>
+      <line class="chart-grid" x1="38" y1="25" x2="635" y2="25"/><line class="chart-grid" x1="38" y1="75" x2="635" y2="75"/><line class="chart-grid" x1="38" y1="125" x2="635" y2="125"/><line class="chart-grid" x1="38" y1="175" x2="635" y2="175"/>
+      <text class="chart-label" x="0" y="28">80k</text><text class="chart-label" x="0" y="78">60k</text><text class="chart-label" x="0" y="128">40k</text><text class="chart-label" x="0" y="178">20k</text>
+      <path class="chart-area" d="M40 155 L90 130 L140 139 L190 105 L240 119 L290 82 L340 96 L390 65 L440 77 L490 45 L540 58 L590 24 L590 190 L40 190Z"/>
+      <path class="chart-line" d="M40 155 L90 130 L140 139 L190 105 L240 119 L290 82 L340 96 L390 65 L440 77 L490 45 L540 58 L590 24"/>
+      <g class="chart-label"><text x="38" y="210">Jan</text><text x="138" y="210">Feb</text><text x="238" y="210">Mar</text><text x="338" y="210">Apr</text><text x="438" y="210">May</text><text x="538" y="210">Jun</text></g></svg></div>
+      <div class="legend"><span><i class="dot"></i>Revenue</span><span><i class="dot orange"></i>Previous period</span></div>
+    </div>
+    <div class="card"><div class="card-title"><h2>Business snapshot</h2><span>Current status</span></div><div class="progress-list">
+      <div class="progress-row"><span>Order fulfilment</span><strong>82%</strong><div class="bar"><i style="width:82%"></i></div></div>
+      <div class="progress-row"><span>Collection rate</span><strong>76%</strong><div class="bar green"><i style="width:76%"></i></div></div>
+      <div class="progress-row"><span>Inventory availability</span><strong>91%</strong><div class="bar orange"><i style="width:91%"></i></div></div>
+      <div class="progress-row"><span>Task completion</span><strong>68%</strong><div class="bar red"><i style="width:68%"></i></div></div>
+    </div></div>
+  </div>
+  <div class="lower">
+    <div class="card"><div class="card-title"><h2>Recent transactions</h2><span>View all →</span></div><div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CUSTOMER / PARTY</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>
+      <tr><td>#INV-2048</td><td>Ananya Stores</td><td>29 Dec 2026</td><td>₹12,500</td><td><span class="status paid">Paid</span></td></tr>
+      <tr><td>#INV-2047</td><td>Rahul Enterprise</td><td>29 Dec 2026</td><td>₹8,200</td><td><span class="status pending">Pending</span></td></tr>
+      <tr><td>#INV-2046</td><td>Meera Das</td><td>28 Dec 2026</td><td>₹4,750</td><td><span class="status processing">Processing</span></td></tr>
+      <tr><td>#INV-2045</td><td>City Mart</td><td>28 Dec 2026</td><td>₹18,900</td><td><span class="status paid">Paid</span></td></tr>
+    </tbody></table></div></div>
+    <div class="card"><div class="card-title"><h2>Recent activity</h2><span>Latest updates</span></div><div class="activity">
+      <div class="activity-item"><div class="activity-ico">▣</div><div class="activity-text"><b>New product added</b> · Cotton kurti collection<small>Inventory · 18 minutes ago</small></div></div>
+      <div class="activity-item"><div class="activity-ico">₹</div><div class="activity-text"><b>Payment received</b> · ₹12,500 from Ananya Stores<small>Finance · 42 minutes ago</small></div></div>
+      <div class="activity-item"><div class="activity-ico">✓</div><div class="activity-text"><b>Task completed</b> · Weekly stock review<small>Operations · 1 hour ago</small></div></div>
+      <div class="activity-item"><div class="activity-ico">♙</div><div class="activity-text"><b>New customer registered</b> · Priya Sen<small>CRM · 2 hours ago</small></div></div>
+    </div></div>
+  </div>
+  <p style="font-size:10px;color:#9299ad;margin:17px 2px 0">Demo interface · Displayed figures and transactions are sample data, not live business records.</p>
+</section>
+<section id="otherPage" class="page-panel"><div class="heading"><div><h1 id="pageTitle">Module</h1><div class="sub">Manage this area of your business from one place.</div></div><button class="btn primary" onclick="toast('This demo action is ready for backend integration.')">＋ Create new</button></div><div class="empty"><div style="font-size:34px;color:#7657e8">✧</div><h2 id="emptyTitle">Module workspace</h2><p>This HTML prototype includes the navigation layout for this module.</p><p>Connect a backend and database to enable secure, persistent business records and workflows.</p></div></section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modalBack"><div class="modal"><h2 id="modalTitle">Create record</h2><div class="field"><label>NAME / DESCRIPTION</label><input id="recordName" placeholder="Enter a name or description"></div><div class="field"><label>AMOUNT (₹)</label><input id="recordAmount" type="number" min="0" placeholder="0.00"></div><div class="field"><label>NOTES</label><input id="recordNotes" placeholder="Optional notes"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveRecord()">Save demo record</button></div></div></div>
+<script>
+const navs=document.querySelectorAll('.nav');const dashboard=document.getElementById('dashboard');const other=document.getElementById('otherPage');
+navs.forEach(n=>n.addEventListener('click',()=>{navs.forEach(x=>x.classList.remove('active'));n.classList.add('active');const p=n.dataset.page;document.getElementById('crumb').textContent=p;if(p==='Command Centre'){dashboard.classList.add('show');other.classList.remove('show')}else{dashboard.classList.remove('show');other.classList.add('show');document.getElementById('pageTitle').textContent=p;document.getElementById('emptyTitle').textContent=p+' workspace'}document.getElementById('sidebar').classList.remove('open')}));
+document.getElementById('hamb').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function openModal(title){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBack').classList.add('open');document.getElementById('recordName').focus()}
+function closeModal(){document.getElementById('modalBack').classList.remove('open')}
+function saveRecord(){const name=document.getElementById('recordName').value.trim();if(!name){toast('Please enter a name or description.');return}toast('Demo record "'+name+'" captured. Connect a backend to save permanently.');closeModal();document.getElementById('recordName').value='';document.getElementById('recordAmount').value='';document.getElementById('recordNotes').value=''}
+document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())toast('Search is a UI preview; connect it to your business database.')});
+</script>
+</body>
+</html>
